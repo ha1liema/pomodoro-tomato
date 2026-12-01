@@ -1,0 +1,231 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  font-family: "Intel One Mono", monospace;
+  color: #f1f1f1;
+  background: #D9D9D9;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  padding: 12px;
+  background: #D9D9D9;
+}
+
+.timer-card {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.tomato-stage {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+}
+
+.tomato-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tomato-sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tomato-stage.is-running .tomato-image {
+  transform-origin: 50% 85%;
+  animation: working-tomato-bounce 2.2s ease-in-out infinite;
+}
+
+.tomato-stage.is-complete .tomato-image {
+  animation: tomato-fast-jump 450ms ease-in-out 3;
+}
+
+.tomato-stage.is-complete .tomato-sparkles {
+  opacity: 1;
+  animation: sparkle-pop 450ms ease-in-out 3;
+}
+
+@keyframes tomato-fast-jump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  32% { transform: translateY(-18px) scale(1.035); }
+  58% { transform: translateY(0) scale(.99, 1.015); }
+}
+
+@keyframes working-tomato-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  28% { transform: translateY(-9px) scale(1.015, .99); }
+  52% { transform: translateY(0) scale(.99, 1.015); }
+  72% { transform: translateY(-4px) scale(1.005, .997); }
+}
+
+@keyframes sparkle-pop {
+  0%, 100% { transform: scale(.88) rotate(-4deg); }
+  40% { transform: scale(1.06) rotate(4deg); }
+  70% { transform: scale(.98) rotate(-2deg); }
+}
+
+.tomato {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 90px;
+  place-items: center;
+  border-radius: 24px;
+  font-size: 42px;
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 18px 0 0;
+  color: #f9f9f9;
+  font-size: clamp(78px, 20vw, 112px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.075em;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-input {
+  width: 1.22em;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-input:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid rgba(255, 255, 255, .72);
+  outline-offset: 3px;
+}
+
+.colon {
+  display: inline-block;
+  padding: 0 .025em;
+  transform: translateY(-.06em);
+}
+
+.edit-hint {
+  margin: 4px 0 0;
+  color: #f1f1f1;
+  font-size: 12px;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 13px;
+}
+
+
+.button {
+  min-height: 48px;
+  padding: 0 40px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+.button-primary {
+  flex: 1 1 140px;
+  min-width: 120px;
+  color: white;
+  background: #767676;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #767676;
+}
+
+.button-primary.is-running {
+  background: #767676;
+  box-shadow: 0 7px 16px rgba(75, 96, 69, .2);
+}
+
+.button-primary.is-running:hover:not(:disabled) {
+  background: #767676;
+}
+
+.button-adjust {
+  flex: 0 0 48px;
+  width: 48px;
+  padding: 0;
+  color: #767676;
+  background: #f0eee7;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+@media (max-width: 420px) {
+  .timer-card {
+    padding: 32px 18px 26px;
+  }
+
+  .controls {
+    gap: 10px;
+  }
+
+  .button-primary {
+    min-width: 110px;
+    padding: 0 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .tomato-stage.is-complete .tomato-image,
+  .tomato-stage.is-complete .tomato-sparkles {
+    animation: none;
+  }
+
+  .tomato-stage.is-running .tomato-image {
+    animation: none;
+  }
+}

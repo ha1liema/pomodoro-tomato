@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="timer-card">
+    <div class="tomato-stage" id="tomato-stage">
+      <img class="tomato-image" id="tomato-image" src="Untitled.png" alt="Tomato" width="300" height="300">
+      <img class="tomato-sparkles" id="tomato-sparkles" src="sparkle.png" alt="" aria-hidden="true">
+    </div>
+    <div class="timer" id="timer" role="timer" aria-label="25 minutes remaining">
+      <input class="timer-input" id="minutes" type="text" inputmode="numeric" maxlength="2" value="25" aria-label="Timer minutes" autocomplete="off" spellcheck="false">
+      <span class="colon" aria-hidden="true">:</span>
+      <input class="timer-input" id="seconds" type="text" inputmode="numeric" maxlength="2" value="00" aria-label="Timer seconds" autocomplete="off" spellcheck="false">
+    </div>
+    <p class="edit-hint">Click the time to edit * Press Enter to apply</p>
+  <p class="status" id="status" aria-live="polite">Ready?</p>
+
+    <div class="controls" aria-label="Timer controls">
+      <button class="button button-primary" id="toggle-button" type="button" aria-pressed="false">Start!</button>
+      <button class="button button-adjust" id="add-button" type="button" aria-label="Add 30 seconds" title="Add 30 seconds">+</button>
+      <button class="button button-adjust" id="subtract-button" type="button" aria-label="Subtract 30 seconds" title="Subtract 30 seconds">−</button>
+    </div>
+   
+  </main>
+</body>
+</html>
