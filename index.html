@@ -12,25 +12,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <main class="timer-card">
-    <div class="tomato-stage" id="tomato-stage">
-      <img class="tomato-image" id="tomato-image" src="Untitled.png" alt="Tomato" width="300" height="300">
-      <img class="tomato-sparkles" id="tomato-sparkles" src="sparkle.png" alt="" aria-hidden="true">
-    </div>
-    <div class="timer" id="timer" role="timer" aria-label="25 minutes remaining">
-      <input class="timer-input" id="minutes" type="text" inputmode="numeric" maxlength="2" value="25" aria-label="Timer minutes" autocomplete="off" spellcheck="false">
-      <span class="colon" aria-hidden="true">:</span>
-      <input class="timer-input" id="seconds" type="text" inputmode="numeric" maxlength="2" value="00" aria-label="Timer seconds" autocomplete="off" spellcheck="false">
-    </div>
-    <p class="edit-hint">Click the time to edit * Press Enter to apply</p>
-  <p class="status" id="status" aria-live="polite">Ready?</p>
+  <div class="app-shell">
+    <main class="timer-card">
+      <div class="tomato-stage" id="tomato-stage">
+        <img class="tomato-image" id="tomato-image" src="Untitled.png" alt="Tomato" width="300" height="300">
+        <img class="tomato-sparkles" id="tomato-sparkles" src="sparkle.png" alt="" aria-hidden="true">
+      </div>
+      <div class="timer" id="timer" role="timer" aria-label="25 minutes remaining">
+        <input class="timer-input" id="minutes" type="text" inputmode="numeric" maxlength="2" value="25" aria-label="Timer minutes" autocomplete="off" spellcheck="false">
+        <span class="colon" aria-hidden="true">:</span>
+        <input class="timer-input" id="seconds" type="text" inputmode="numeric" maxlength="2" value="00" aria-label="Timer seconds" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="edit-hint">Click the time to edit * Press Enter to apply</p>
+      <p class="status" id="status" aria-live="polite">Ready?</p>
 
-    <div class="controls" aria-label="Timer controls">
-      <button class="button button-primary" id="toggle-button" type="button" aria-pressed="false">Start!</button>
-      <button class="button button-adjust" id="add-button" type="button" aria-label="Add 30 seconds" title="Add 30 seconds">+</button>
-      <button class="button button-adjust" id="subtract-button" type="button" aria-label="Subtract 30 seconds" title="Subtract 30 seconds">−</button>
-    </div>
-   
-  </main>
+      <section class="todo-section" aria-label="To-do list">
+        <form class="todo-form" id="todo-form">
+          <input class="todo-input" id="todo-input" type="text" maxlength="80" placeholder="Add a task..." aria-label="New task" autocomplete="off">
+          <button class="todo-add" type="submit" aria-label="Add task">+</button>
+        </form>
+        <ul class="todo-list" id="todo-list"></ul>
+        <p class="todo-empty" id="todo-empty">No tasks yet</p>
+      </section>
+
+      <div class="controls" aria-label="Timer controls">
+        <button class="button button-primary" id="toggle-button" type="button" aria-pressed="false">Start!</button>
+        <button class="button button-adjust" id="add-button" type="button" aria-label="Add 30 seconds" title="Add 30 seconds">+</button>
+        <button class="button button-adjust" id="subtract-button" type="button" aria-label="Subtract 30 seconds" title="Subtract 30 seconds">−</button>
+      </div>
+    </main>
+  </div>
 </body>
 </html>

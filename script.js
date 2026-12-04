@@ -12,10 +12,16 @@ const tomatoImage = document.querySelector('#tomato-image');
 const toggleButton = document.querySelector('#toggle-button');
 const addButton = document.querySelector('#add-button');
 const subtractButton = document.querySelector('#subtract-button');
+const todoForm = document.querySelector('#todo-form');
+const todoInput = document.querySelector('#todo-input');
+const todoList = document.querySelector('#todo-list');
+const todoEmpty = document.querySelector('#todo-empty');
+const TODO_STORAGE_KEY = 'pomodoro-todo-list';
 
 let remainingSeconds = DEFAULT_MINUTES * 60;
 let endTime = null;
 let intervalId = null;
+let todos = JSON.parse(localStorage.getItem(TODO_STORAGE_KEY) || '[]');
 
 function setTomatoState(state) {
   tomatoStage.classList.toggle('is-running', state === 'working');
@@ -164,4 +170,66 @@ document.addEventListener('keydown', event => {
   }
 });
 
+function saveTodos() {
+  localStorage.setItem(TODO_STORAGE_KEY, JSON.stringify(todos));
+}
+
+function renderTodos() {
+  todoList.replaceChildren();
+
+  todos.forEach(todo => {
+    const item = document.createElement('li');
+    item.className = `todo-item${todo.completed ? ' completed' : ''}`;
+
+    const checkbox = document.createElement('input');
+    checkbox.className = 'todo-check';
+    checkbox.type = 'checkbox';
+    checkbox.checked = todo.completed;
+    checkbox.setAttribute('aria-label', `Mark ${todo.text} ${todo.completed ? 'incomplete' : 'complete'}`);
+    checkbox.addEventListener('change', () => {
+      todo.completed = checkbox.checked;
+      saveTodos();
+      renderTodos();
+    });
+
+    const text = document.createElement('span');
+    text.className = 'todo-text';
+    text.textContent = todo.text;
+
+    const deleteButton = document.createElement('button');
+    deleteButton.className = 'todo-delete';
+    deleteButton.type = 'button';
+    deleteButton.textContent = '×';
+    deleteButton.setAttribute('aria-label', `Delete ${todo.text}`);
+    deleteButton.addEventListener('click', () => {
+      todos = todos.filter(entry => entry.id !== todo.id);
+      saveTodos();
+      renderTodos();
+    });
+
+    item.append(checkbox, text, deleteButton);
+    todoList.append(item);
+  });
+
+  todoEmpty.hidden = todos.length > 0;
+}
+
+todoForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const text = todoInput.value.trim();
+  if (!text) return;
+
+  todos.push({
+    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    text,
+    completed: false
+  });
+
+  todoInput.value = '';
+  saveTodos();
+  renderTodos();
+  todoInput.focus();
+});
+
 renderTimer();
+renderTodos();
