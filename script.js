@@ -22,6 +22,7 @@ let remainingSeconds = DEFAULT_MINUTES * 60;
 let endTime = null;
 let intervalId = null;
 let todos = JSON.parse(localStorage.getItem(TODO_STORAGE_KEY) || '[]');
+let sparkleAudioContext = null;
 
 function setTomatoState(state) {
   tomatoStage.classList.toggle('is-running', state === 'working');
@@ -104,6 +105,7 @@ function updateCountdown() {
 
   if (remainingSeconds === 0) {
     stopTimer('Focus session complete!', true);
+    playSparkleSound();
   }
 }
 
@@ -230,6 +232,45 @@ todoForm.addEventListener('submit', event => {
   renderTodos();
   todoInput.focus();
 });
+
+function playSparkleSound() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+
+  if (!sparkleAudioContext) {
+    sparkleAudioContext = new AudioContext();
+  }
+
+  if (sparkleAudioContext.state === 'suspended') {
+    sparkleAudioContext.resume();
+  }
+
+  const now = sparkleAudioContext.currentTime;
+  const masterGain = sparkleAudioContext.createGain();
+  masterGain.gain.setValueAtTime(0.0001, now);
+  masterGain.gain.exponentialRampToValueAtTime(0.22, now + 0.02);
+  masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.35);
+  masterGain.connect(sparkleAudioContext.destination);
+
+  [880, 1174.66, 1318.51, 1760].forEach((frequency, index) => {
+    const oscillator = sparkleAudioContext.createOscillator();
+    const gain = sparkleAudioContext.createGain();
+    const start = now + index * 0.09;
+
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(frequency, start);
+    oscillator.frequency.exponentialRampToValueAtTime(frequency * 1.015, start + 0.18);
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.32 / (index + 1), start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.7);
+
+    oscillator.connect(gain);
+    gain.connect(masterGain);
+    oscillator.start(start);
+    oscillator.stop(start + 0.72);
+  });
+}
 
 renderTimer();
 renderTodos();
